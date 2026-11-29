@@ -247,6 +247,11 @@ class FindGrantsView(views.APIView):
         is_cac = 'registered' in cac_status.lower() or 'yes' in cac_status.lower()
         is_lagos = 'lagos' in location.lower()
         
+        from django.utils import timezone
+        today = timezone.localdate()
+        tef_is_open = (today.month in (1, 2, 3))
+        tef_deadline = f"Annual Window (Jan 1 – March 31, {today.year})" if tef_is_open else f"Next Cycle Opens Jan 1, {today.year + 1} (Check tefconnect.com)"
+
         fallback_list = [
             {
                 "id": "fgn-presidential-grant",
@@ -276,7 +281,7 @@ class FindGrantsView(views.APIView):
                 "matchScore": 90,
                 "matchReason": f"Equity-free seed capital and 12-week business mentorship designed for early-stage entrepreneurs in {industry}.",
                 "requirements": ["Business under 3 years old", "Open to African entrepreneurs", "Completed TEF portal business training"],
-                "deadline": "Annual Window (Jan 1 – March 31, Rolling Cohorts)",
+                "deadline": tef_deadline,
                 "type": "GRANT",
                 "eligibility_checklist": ["Early Stage Business (< 3 yrs)", "Completed Online Training Module", "Business Pitch Submission"],
                 "application_steps": [
@@ -286,7 +291,7 @@ class FindGrantsView(views.APIView):
                     "Receive ₦2.5M seed capital upon qualification"
                 ],
                 "portal_url": "https://www.tefconnect.com",
-                "is_currently_open": True
+                "is_currently_open": tef_is_open
             },
             {
                 "id": "smedan-matching-fund",

@@ -1654,9 +1654,9 @@ class MonteCarloLoanSimulatorService:
         dscr = round(monthly_noi / max(1.0, monthly_installment), 2)
 
         if dscr >= 1.5 and repayment_confidence_pct >= 85.0:
-            verdict = "APPROVED (Prime Bankable • Low Default Risk)"
+            verdict = "ILLUSTRATIVE ESTIMATE: Strong Cashflow Profile (Subject to Lender Underwriting)"
         elif dscr >= 1.15 and repayment_confidence_pct >= 70.0:
-            verdict = "CONDITIONAL APPROVAL (Recommend Inventory Lien or Tranche Disbursement)"
+            verdict = "CONDITIONAL ESTIMATE (Recommend Inventory Lien or Tranche Disbursement)"
         else:
             verdict = "HIGH RISK (Reduce Principal or Extend Tenor to Improve DSCR)"
 

@@ -141,7 +141,7 @@ const PublicDebtorSettlement: React.FC = () => {
         const outstanding = parseFloat(searchParams.get('b') || searchParams.get('a') || '0') || 0;
         const items = searchParams.get('i') || 'Credit Purchase';
         const due = searchParams.get('d') || '';
-        const mName = searchParams.get('m') || 'SmartBiz Verified Merchant';
+        const mName = searchParams.get('m') || 'SmartBiz Merchant';
         const mPhone = searchParams.get('p') || '';
         const rawBAcc = searchParams.get('ba') || '';
         const isBAccValid = isValidNuban(rawBAcc);

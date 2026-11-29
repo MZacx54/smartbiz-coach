@@ -170,8 +170,8 @@ const PublicStorefront: React.FC = () => {
         } else {
           // Preview mode for currently logged-in user
           const [brandRes, productsRes] = await Promise.all([
-            api.get('/api/brand/'),
-            api.get('/api/marketplace/products/')
+            api.get('/api/brand/', { timeout: 12000 }),
+            api.get('/api/marketplace/products/', { timeout: 12000 })
           ]);
           const rawBrand = Array.isArray(brandRes.data) ? brandRes.data[0] : brandRes.data;
           brandData = mapDbToBrand(rawBrand);
@@ -198,7 +198,7 @@ const PublicStorefront: React.FC = () => {
           logoPrompt: 'Professional consulting logo',
           whatsappGreeting: 'Hi there!',
           elevatorPitch: 'Elevator pitch',
-          trustBadgeText: 'SmartBiz Verified SME',
+          trustBadgeText: '',
           policies: {
             payment: 'We accept Paystack secure online cards, bank transfers, and mobile money.',
             delivery: 'Nationwide dispatch shipping via GIG Logistics or pickup at our Yaba office.',
@@ -220,7 +220,7 @@ const PublicStorefront: React.FC = () => {
           businessName: (typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('sb_user') || '{}')?.businessName : '') || 'My Storefront',
           niche: 'Commerce & Services',
           vibe: 'Modern',
-          socialBio: 'Welcome to our verified storefront! Browse our active listings below or reach out directly via WhatsApp.',
+          socialBio: 'Welcome to our online storefront! Browse our active listings below or reach out directly via WhatsApp.',
           colors: { primary: '#0f766e', secondary: '#1e293b', accent: '#f59e0b' },
           fonts: { primary: 'Inter', secondary: 'Inter' },
           logoUrl: '',
@@ -236,7 +236,7 @@ const PublicStorefront: React.FC = () => {
           logoPrompt: '',
           whatsappGreeting: 'Hello! Welcome to our store.',
           elevatorPitch: '',
-          trustBadgeText: 'SmartBiz Verified SME',
+          trustBadgeText: '',
           policies: {
             payment: 'Secure payments supported via Paystack or direct transfer.',
             delivery: 'Nationwide delivery dispatch available.',
@@ -329,8 +329,9 @@ const PublicStorefront: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-indigo-650 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center gap-3 p-6">
+        <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-xs font-semibold text-slate-500">Loading storefront preview...</p>
       </div>
     );
   }

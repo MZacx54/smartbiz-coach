@@ -147,9 +147,11 @@ const Home: React.FC<HomeProps> = ({ user, onNavigate, onUserVerified }) => {
   const suggestions: Suggestion[] = [];
   if (overdue.length > 0 && !isStaff) {
     const top = overdue[0];
+    const topPaid = (top.payments || []).reduce((pa, p) => pa + (Number(p.amount) || 0), 0);
+    const topRemaining = Math.max(0, (Number(top.amount) || 0) - topPaid);
     suggestions.push({
       id: 'overdue', icon: '📒', tone: 'rose',
-      title: t(`${top.name} owes you ${ngn(top.amount)}`, `${top.name} dey owe you ${ngn(top.amount)}`),
+      title: t(`${top.name} owes you ${ngn(topRemaining)}`, `${top.name} dey owe you ${ngn(topRemaining)}`),
       detail: overdue.length > 1
         ? t(`Plus ${overdue.length - 1} more overdue. Send a polite reminder today.`, `Plus ${overdue.length - 1} other person. Send WhatsApp reminder sharp-sharp.`)
         : t('This payment is overdue. Send a polite reminder.', 'Time don pass for this money. Send WhatsApp reminder now.'),

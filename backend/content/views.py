@@ -112,7 +112,7 @@ class GenerateSocialContentView(views.APIView):
         STRICT COPYWRITING RULES (HOOK-STORY-OFFER-CTA FRAMEWORK):
         1. HOOK: Must be an irresistible, pattern-interrupt headline (using 1-2 relevant emojis) that stops Nigerian users from scrolling.
         2. STORY & VALUE: Explain the unique benefits, craftsmanship, solve a real daily pain point, and highlight quality. Use clean bullet points with bullet emojis (✨, 📦, 💡, 🔥, 💎).
-        3. TRUST & LOGISTICS: Mention clear delivery details (e.g., "⚡ Fast Lagos & Nationwide Waybill Dispatch", "🔒 100% Genuine Quality Guaranteed").
+        3. TRUST & LOGISTICS: Mention only delivery or warranty details that the user explicitly supplied (or leave clean placeholders like "[Insert Delivery Area / Dispatch Time]" for the owner to confirm). Do NOT invent unverified claims.
         4. CLEAR CTA: Give an effortless direct checkout or inquiry command (e.g., "Tap the link in bio or send us a WhatsApp DM to secure yours before stock finishes!").
         5. IF CAROUSEL: Provide 5 to 6 distinct, highly informative slides. Each slide must contain a clear title, 2-3 sentences of educational or sales value, and an explicit visual instruction for the graphic designer.
         6. DM CLOSER SCRIPT: Provide a warm, respectful, high-converting WhatsApp/Instagram DM response script that the business owner can copy-paste when leads ask "How much?" or "Is this available?".
@@ -185,8 +185,8 @@ class GenerateSocialContentView(views.APIView):
 
             return Response({
                 "caption": fallback_caption,
-                "whatsAppStatus": f"✨ New Arrival Alert: {topic} now in stock at {biz_name}!\n\n• Premium Quality Guaranteed 💎\n• Fast Nationwide Delivery ⚡\n• Limited Quantity Available 🔥\n\nReply 'ORDER' to lock yours in right away! 👇",
-                "hashtags": [f"#{topic.replace(' ', '')}", "#NigerianBrand", "#LagosBusiness", "#NaijaSME", "#ShopLocalNG", "#VerifiedMerchant", "#NaijaHustle", "#OnlineStoreNG"],
+                "whatsAppStatus": f"✨ New Arrival at {biz_name}: {topic} is now available!\n\n• [Add delivery options & pricing here]\n\nReply 'ORDER' to ask about availability or place an order. 👇",
+                "hashtags": [f"#{topic.replace(' ', '')}", "#NigerianBrand", "#LagosBusiness", "#NaijaSME", "#ShopLocalNG", "#OnlineStoreNG"],
                 "callToAction": "Send a WhatsApp DM to place your order now!",
                 "callToActionVariations": [
                     "⚡ Hurry! Current batch is selling fast — tap link in bio to secure yours.",

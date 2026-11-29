@@ -334,7 +334,7 @@ const DataScienceHub: React.FC<DataScienceHubProps> = ({ onNavigate }) => {
 
   const fetchMLData = async () => {
     try {
-      const res = await api.get('/api/analytics/overview/');
+      const res = await api.get('/api/analytics/overview/', { timeout: 15000 });
       if (res.data) {
         setCreditData(res.data.credit);
         setForecasts(res.data.forecasts || []);

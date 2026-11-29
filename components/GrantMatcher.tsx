@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Grant } from '../types';
 import { findGrants } from '../services/geminiService';
-import { usageLimiter } from '../utils/usageLimiter';
+import { usageLimiter, FEATURE_CONFIGS } from '../utils/usageLimiter';
 import { billingService } from '../services/billingService';
 import CreditPromptModal from './CreditPromptModal';
 
@@ -312,7 +312,7 @@ const GrantMatcher: React.FC<GrantMatcherProps> = ({ businessName, credits = 0, 
                           if (nameLower.includes('presidential') || nameLower.includes('fgn') || nameLower.includes('boi')) {
                             return 'https://www.boi.ng/micro-business-loans/';
                           }
-                          if (nameLower.includes('smedan')) return 'https://smedanregister.ng';
+                          if (nameLower.includes('smedan')) return 'https://portal.smedan.gov.ng/signup';
                           if (nameLower.includes('lsetf')) return 'https://lsetf.ng/programmes/';
                           return 'https://smedan.gov.ng';
                         })()}
@@ -469,7 +469,7 @@ const GrantMatcher: React.FC<GrantMatcherProps> = ({ businessName, credits = 0, 
           <div className="flex items-center justify-between p-3.5 bg-indigo-50/80 border border-indigo-150 rounded-xl text-xs text-indigo-900">
             <span className="font-bold flex items-center gap-1.5">
               <span>⚡ Audit Cost:</span>
-              <span className="bg-indigo-600 text-white px-2 py-0.5 rounded-md font-mono text-[11px]">50 Credits</span>
+              <span className="bg-indigo-600 text-white px-2 py-0.5 rounded-md font-mono text-[11px]">{FEATURE_CONFIGS.grant_search.creditCost} Credits</span>
             </span>
             <span className="font-medium text-slate-650">Current Balance: <strong className="text-slate-900 font-mono">{credits}</strong></span>
           </div>
@@ -479,7 +479,7 @@ const GrantMatcher: React.FC<GrantMatcherProps> = ({ businessName, credits = 0, 
             className="w-full py-4 bg-indigo-600 text-white font-extrabold rounded-xl hover:bg-indigo-750 transition-all shadow-lg transform active:scale-95 text-xs uppercase tracking-widest cursor-pointer flex items-center justify-center gap-2"
           >
             <span>Match My Funding Opportunities 🔎</span>
-            <span className="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-full font-mono">⚡ 50 Credits</span>
+            <span className="bg-white/20 text-white text-[10px] px-2 py-0.5 rounded-full font-mono">⚡ {FEATURE_CONFIGS.grant_search.creditCost} Credits</span>
           </button>
         </form>
       </div>
@@ -487,7 +487,7 @@ const GrantMatcher: React.FC<GrantMatcherProps> = ({ businessName, credits = 0, 
       <CreditPromptModal
         isOpen={showCreditPrompt}
         featureLabel="AI Grant Funding Search & Audit"
-        creditCost={50}
+        creditCost={FEATURE_CONFIGS.grant_search.creditCost}
         currentCredits={credits}
         onConfirm={deductOnConfirm || (() => {})}
         onClose={() => setShowCreditPrompt(false)}
