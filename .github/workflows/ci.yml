@@ -34,6 +34,9 @@ jobs:
           python-version: '3.11'
 
       - name: Install Backend Requirements & Check Django
+        env:
+          TESTING: 'true'
+          SECRET_KEY: 'ci-test-only-ephemeral-key-not-used-in-prod'
         run: |
           pip install -r backend/requirements.txt
           python backend/manage.py check
