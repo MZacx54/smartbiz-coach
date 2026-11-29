@@ -312,7 +312,7 @@ const DebtorBook: React.FC<DebtorBookProps> = ({ credits = 0, onUpdateCredits })
   // Sync state
   const [isSyncing, setIsSyncing] = useState(false);
 
-  // Fetch catalog products
+  // Fetch catalog products & hydrate cloud debtors on new devices
   useEffect(() => {
     const fetchCatalog = async () => {
       try {
@@ -322,7 +322,33 @@ const DebtorBook: React.FC<DebtorBookProps> = ({ credits = 0, onUpdateCredits })
         console.error("Failed to load catalog products:", err);
       }
     };
+    const hydrateCloudDebtors = async () => {
+      if (!localStorage.getItem('sb_auth_token')) return;
+      try {
+        const existing = JSON.parse(localStorage.getItem('sb_debtors') || '[]');
+        if (Array.isArray(existing) && existing.length > 0) return;
+        const res = await api.get('/api/marketplace/daily-sales/?is_debt=true');
+        const rows = Array.isArray(res.data) ? res.data : Array.isArray(res.data?.results) ? res.data.results : [];
+        if (rows.length > 0) {
+          const hydrated: Debtor[] = rows.map((r: any) => ({
+            id: String(r.id),
+            name: r.customer_name || 'Customer',
+            phone: r.customer_phone || '',
+            amount: Number(r.total_amount) || 0,
+            itemsBought: r.item_name || 'Credit Sale',
+            dueDate: r.debt_due_date || '',
+            status: r.is_debt ? 'UNPAID' : 'PAID',
+            payments: [],
+            dateAdded: (r.created_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10),
+          }));
+          setDebtors(hydrated);
+        }
+      } catch {
+        // Non-blocking
+      }
+    };
     fetchCatalog();
+    hydrateCloudDebtors();
   }, []);
 
   // Save debtors to localStorage

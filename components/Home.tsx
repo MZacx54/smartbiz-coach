@@ -64,6 +64,7 @@ const Home: React.FC<HomeProps> = ({ user, onNavigate, onUserVerified }) => {
   const [loading, setLoading] = useState(!summary);
   const [productCount, setProductCount] = useState<number | null>(null);
   const [featuredMarket, setFeaturedMarket] = useState<any[]>([]);
+  const [cloudDebtors, setCloudDebtors] = useState<Debtor[]>(() => readCache<Debtor[]>('sb_debtors') || []);
   const [checklistHidden, setChecklistHidden] = useState(() => localStorage.getItem('sb_checklist_dismissed') === 'true');
   const [storeShared, setStoreShared] = useState(() => localStorage.getItem('sb_store_shared') === 'true');
 
@@ -74,11 +75,12 @@ const Home: React.FC<HomeProps> = ({ user, onNavigate, onUserVerified }) => {
         setLoading(false);
         return;
       }
-      const [s, tRes, p, mkt] = await Promise.allSettled([
+      const [s, tRes, p, mkt, dRes] = await Promise.allSettled([
         api.get(`/api/marketplace/daily-summary/?date=${today}`, { timeout: 8000 }),
         api.get('/api/marketplace/daily-trends/?days=7', { timeout: 8000 }),
         api.get('/api/marketplace/products/', { timeout: 8000 }),
         api.get('/api/marketplace/global/?sort_by=boosted&limit=6', { timeout: 8000 }),
+        api.get('/api/marketplace/daily-sales/?is_debt=true', { timeout: 8000 }),
       ]);
       if (cancelled) return;
       if (s.status === 'fulfilled' && s.value?.data) {
@@ -96,13 +98,33 @@ const Home: React.FC<HomeProps> = ({ user, onNavigate, onUserVerified }) => {
       if (mkt.status === 'fulfilled' && Array.isArray(mkt.value?.data)) {
         setFeaturedMarket(mkt.value.data.slice(0, 6));
       }
+      if (dRes.status === 'fulfilled') {
+        const raw = dRes.value?.data;
+        const rows = Array.isArray(raw) ? raw : Array.isArray(raw?.results) ? raw.results : [];
+        const localList = readCache<Debtor[]>('sb_debtors') || [];
+        if (rows.length > 0 && localList.length === 0) {
+          const hydrated: Debtor[] = rows.map((r: any) => ({
+            id: String(r.id),
+            name: r.customer_name || 'Customer',
+            phone: r.customer_phone || '',
+            amount: Number(r.total_amount) || 0,
+            itemsBought: r.item_name || 'Credit Sale',
+            dueDate: r.debt_due_date || '',
+            status: r.is_debt ? 'UNPAID' : 'PAID',
+            payments: [],
+            dateAdded: (r.created_at || '').slice(0, 10) || today,
+          }));
+          setCloudDebtors(hydrated);
+          try { localStorage.setItem('sb_debtors', JSON.stringify(hydrated)); } catch { /* ignore */ }
+        }
+      }
       setLoading(false);
     };
     load();
     return () => { cancelled = true; };
   }, [today]);
 
-  const debtors = useMemo<Debtor[]>(() => readCache<Debtor[]>('sb_debtors') || [], []);
+  const debtors = cloudDebtors;
   const unpaid = debtors.filter((d) => d.status !== 'PAID');
   const totalOwed = unpaid.reduce((a, d) => {
     const paid = (d.payments || []).reduce((pa, p) => pa + (Number(p.amount) || 0), 0);

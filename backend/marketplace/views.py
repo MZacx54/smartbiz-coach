@@ -897,10 +897,16 @@ class DailySaleListCreateView(generics.ListCreateAPIView):
             except ValueError:
                 pass
 
-        # 2. Payment Method Filter (CASH, TRANSFER, CREDIT)
+        # 2. Payment Method & Debt Filter (CASH, TRANSFER, CREDIT, is_debt)
         pm = params.get('payment_method')
         if pm and pm.upper() != 'ALL':
             qs = qs.filter(payment_method=pm.upper())
+        is_debt_param = params.get('is_debt')
+        if is_debt_param is not None:
+            if str(is_debt_param).lower() in ('true', '1', 'yes'):
+                qs = qs.filter(is_debt=True)
+            elif str(is_debt_param).lower() in ('false', '0', 'no'):
+                qs = qs.filter(is_debt=False)
 
         # 3. Product Type or Specific Product Filter
         prod_id = params.get('product')

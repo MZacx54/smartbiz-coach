@@ -62,7 +62,7 @@ const PublicDebtorSettlement: React.FC = () => {
               outstanding: data.is_paid ? 0 : (data.outstanding || 0),
               itemsBought: data.item_name || 'Credit purchase',
               dueDate: data.due_date || '',
-              merchantName: data.merchant_name || 'Verified Merchant Store',
+              merchantName: data.merchant_name || 'Merchant Store',
               merchantPhone: data.merchant_phone || '',
               bankName: validBankAcc ? (data.bank_name || '') : '',
               bankAccount: validBankAcc,
@@ -293,9 +293,11 @@ const PublicDebtorSettlement: React.FC = () => {
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <h1 className="text-sm font-extrabold text-slate-900 truncate">{debtor.merchantName}</h1>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-black flex items-center gap-0.5">
-                  <ShieldCheck size={11} /> Verified
-                </span>
+                {Boolean(debtor.bankAccount) && (
+                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-black flex items-center gap-0.5">
+                    <ShieldCheck size={11} /> Verified
+                  </span>
+                )}
               </div>
               <p className="text-[11px] text-slate-500 font-medium truncate">Official Credit & Debt Settlement Portal</p>
             </div>

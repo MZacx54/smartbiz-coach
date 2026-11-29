@@ -1230,123 +1230,118 @@ const Settings: React.FC<SettingsProps> = ({ user, userStats, onLogout, onUpdate
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <h3 className="font-extrabold text-slate-800 text-sm flex items-center gap-2">
-                <span>📸</span> Meta & Instagram Auto-Publishing Integration
+                <span>💬</span> WhatsApp &amp; Social Automation
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
-                Connect your Meta Developer Access Token to auto-publish AI posts directly to Instagram and Facebook.
+                Automated WhatsApp receipts, debtor reminders, and Day-Book alerts are ready out of the box.
               </p>
             </div>
-            <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
-              socialConnect.is_connected ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'
-            }`}>
-              {socialConnect.is_connected ? '🟢 Connected' : '🟡 Setup Required'}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 shrink-0">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Active for Your Account
             </span>
           </div>
 
-          <form onSubmit={handleSaveSocial} className="space-y-5">
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Meta User / Page Access Token <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="password"
-                value={socialConnect.meta_access_token}
-                onChange={e => setSocialConnect({ ...socialConnect, meta_access_token: e.target.value })}
-                placeholder="EAA..."
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
-              />
-              <p className="text-[10px] text-slate-400 mt-1">
-                Generated from Meta Developer Portal (Graph API Explorer) with <code>instagram_basic</code>, <code>instagram_content_publish</code>, <code>pages_show_list</code> permissions.
-              </p>
+          <div className="bg-emerald-50/80 border border-emerald-200/70 rounded-2xl p-4 text-xs text-emerald-900 leading-relaxed">
+            <div className="font-bold flex items-center gap-1.5 text-emerald-950 mb-1">
+              <span>⚡</span> Included Automatically — Zero Technical Setup Needed
             </div>
+            <p className="text-[11px] text-emerald-800 leading-normal">
+              You do <strong>not</strong> need a Meta Developer account or API keys. Your WhatsApp receipts, Gbege Book debt reminders, and storefront order alerts work automatically via SmartBiz Coach.
+            </p>
+          </div>
 
-            <div className="grid md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Instagram Professional Account ID
-                </label>
-                <input
-                  type="text"
-                  value={socialConnect.instagram_account_id}
-                  onChange={e => setSocialConnect({ ...socialConnect, instagram_account_id: e.target.value })}
-                  placeholder="178414..."
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
-                />
-              </div>
+          <form onSubmit={handleSaveSocial} className="space-y-4">
+            <details className="group rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+              <summary className="cursor-pointer list-none flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>⚙️ Advanced: Connect Your Own Meta / Instagram / WhatsApp App (Optional)</span>
+                <span className="text-[11px] text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Facebook Page ID
-                </label>
-                <input
-                  type="text"
-                  value={socialConnect.facebook_page_id}
-                  onChange={e => setSocialConnect({ ...socialConnect, facebook_page_id: e.target.value })}
-                  placeholder="1098..."
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
-                />
-              </div>
-            </div>
-
-            {/* WhatsApp Cloud API Section */}
-            <div className="pt-4 border-t border-slate-100 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h4 className="font-extrabold text-slate-800 text-xs flex items-center gap-1.5">
-                  <span>💬</span> WhatsApp Cloud Messaging
-                </h4>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 w-fit">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  SmartBiz Platform Bot: Active for All Users
-                </span>
-              </div>
-
-              <div className="bg-emerald-50/80 border border-emerald-200/70 rounded-2xl p-4 text-xs text-emerald-900 leading-relaxed">
-                <div className="font-bold flex items-center gap-1.5 text-emerald-950 mb-1">
-                  <span>⚡</span> Included Automatically with Your Account
-                </div>
-                <p className="text-[11px] text-emerald-800 leading-normal">
-                  You do <strong>not</strong> need to set up a Meta Developer account or enter API tokens! Automated WhatsApp receipts, debtor reminders, and daily Day-Book logging are powered automatically by the SmartBiz Coach platform bot. You only need to enter custom keys below if you want messages sent from your personal custom Meta developer app.
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="mt-4 pt-4 border-t border-slate-200 space-y-5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Custom WhatsApp Phone Number ID (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={socialConnect.whatsapp_phone_number_id}
-                    onChange={e => setSocialConnect({ ...socialConnect, whatsapp_phone_number_id: e.target.value })}
-                    placeholder="Leave blank to use SmartBiz Platform Bot"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-emerald-500 outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Custom WhatsApp Access Token (Optional)
+                    Meta User / Page Access Token
                   </label>
                   <input
                     type="password"
-                    value={socialConnect.whatsapp_access_token}
-                    onChange={e => setSocialConnect({ ...socialConnect, whatsapp_access_token: e.target.value })}
-                    placeholder="Leave blank to use SmartBiz Platform Bot"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-emerald-500 outline-none"
+                    value={socialConnect.meta_access_token}
+                    onChange={e => setSocialConnect({ ...socialConnect, meta_access_token: e.target.value })}
+                    placeholder="Optional — EAA..."
+                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
                   />
+                  <p className="text-[10px] text-slate-400 mt-1">
+                    Only needed if you want to auto-publish AI posts directly from your own Meta Business app.
+                  </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Instagram Professional Account ID
+                    </label>
+                    <input
+                      type="text"
+                      value={socialConnect.instagram_account_id}
+                      onChange={e => setSocialConnect({ ...socialConnect, instagram_account_id: e.target.value })}
+                      placeholder="178414..."
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Facebook Page ID
+                    </label>
+                    <input
+                      type="text"
+                      value={socialConnect.facebook_page_id}
+                      onChange={e => setSocialConnect({ ...socialConnect, facebook_page_id: e.target.value })}
+                      placeholder="1098..."
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-4 pt-2 border-t border-slate-200/70">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Custom WhatsApp Phone Number ID (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={socialConnect.whatsapp_phone_number_id}
+                      onChange={e => setSocialConnect({ ...socialConnect, whatsapp_phone_number_id: e.target.value })}
+                      placeholder="Leave blank to use SmartBiz Platform Bot"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-emerald-500 outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Custom WhatsApp Access Token (Optional)
+                    </label>
+                    <input
+                      type="password"
+                      value={socialConnect.whatsapp_access_token}
+                      onChange={e => setSocialConnect({ ...socialConnect, whatsapp_access_token: e.target.value })}
+                      placeholder="Leave blank to use SmartBiz Platform Bot"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-emerald-500 outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="submit"
+                    disabled={savingSocial}
+                    className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
+                  >
+                    {savingSocial ? 'Saving...' : '💾 Save Custom Connection'}
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-100 flex justify-end">
-              <button
-                type="submit"
-                disabled={savingSocial}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 disabled:opacity-50"
-              >
-                {savingSocial ? 'Saving...' : '💾 Save Social Connection'}
-              </button>
-            </div>
+            </details>
           </form>
         </div>
       )}
@@ -1554,20 +1549,22 @@ const Settings: React.FC<SettingsProps> = ({ user, userStats, onLogout, onUpdate
                   </button>
                 </div>
                 
-                {/* Traction mode toggle */}
-                <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                  <div>
-                    <p className="text-xs font-bold text-slate-800">Traction Mode (Offline Demo)</p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Run the platform with local mock data instead of requiring a backend connection.</p>
+                {/* Traction mode toggle (Admin/Internal only — never expose mock data toggles to merchants) */}
+                {isAdminUser && (
+                  <div className="flex items-center justify-between bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Traction Mode (Offline Demo)</p>
+                      <p className="text-[10px] text-slate-400 mt-0.5">Run the platform with local mock data instead of requiring a backend connection.</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTractionMode(!tractionMode)}
+                      className={`w-12 h-6 rounded-full transition-all relative border-0 cursor-pointer ${tractionMode ? 'bg-emerald-600' : 'bg-slate-300'}`}
+                    >
+                      <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-all ${tractionMode ? 'left-6' : 'left-0.5'}`} />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setTractionMode(!tractionMode)}
-                    className={`w-12 h-6 rounded-full transition-all relative border-0 cursor-pointer ${tractionMode ? 'bg-emerald-600' : 'bg-slate-300'}`}
-                  >
-                    <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-all ${tractionMode ? 'left-6' : 'left-0.5'}`} />
-                  </button>
-                </div>
+                )}
               </div>
             </div>
           </div>

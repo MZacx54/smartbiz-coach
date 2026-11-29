@@ -96,6 +96,21 @@ const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ user, onComplete })
         localStorage.setItem('sb_brand', JSON.stringify(initialBrand));
       }
 
+      if (localStorage.getItem('sb_auth_token')) {
+        try {
+          const { default: api } = await import('../services/api');
+          await api.post('/api/brand/identity/', {
+            business_name: formData.businessName || user.businessName || 'My Business',
+            niche: formData.industry || 'General Retail',
+            location: formData.location || 'Lagos, Nigeria',
+            phone: formData.phone || '',
+            whatsapp: formData.phone || '',
+          });
+        } catch {
+          // Non-blocking: localStorage sb_brand is already saved
+        }
+      }
+
       await onComplete({
         ...user,
         location: formData.location,
