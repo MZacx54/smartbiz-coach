@@ -978,6 +978,9 @@ class DailySaleListCreateView(generics.ListCreateAPIView):
 
         _apply_entry_date(sale, self.request.data.get('date'))
 
+        from django.core.cache import cache
+        cache.delete(f"ml_overview_{self.request.user.id}")
+
         update_fields = []
         # Connected OS Event Bus: Auto-match catalog product by name if not explicitly linked
         if not sale.product and sale.item_name:

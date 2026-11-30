@@ -122,6 +122,13 @@ class ComprehensiveMLOverviewView(views.APIView):
         blocked = _check_apprentice_locked(request)
         if blocked:
             return blocked
+
+        from django.core.cache import cache
+        cache_key = f"ml_overview_{request.user.id}"
+        cached_data = cache.get(cache_key)
+        if cached_data is not None:
+            return Response(cached_data, status=status.HTTP_200_OK)
+
         try:
             credit = CreditScoringService.calculate_credit_score(request.user)
             forecasts = DemandForecastService.forecast_inventory(request.user)
@@ -142,7 +149,7 @@ class ComprehensiveMLOverviewView(views.APIView):
                 tenor_months=12,
             )
 
-            return Response({
+            payload = {
                 "credit": credit,
                 "forecasts": forecasts,
                 "anomalies": anomalies,
@@ -152,7 +159,9 @@ class ComprehensiveMLOverviewView(views.APIView):
                 "ai_agents": ai_agents,
                 "cfo_briefing": cfo_briefing,
                 "loan_simulation": loan_simulation,
-            }, status=status.HTTP_200_OK)
+            }
+            cache.set(cache_key, payload, timeout=600)
+            return Response(payload, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({"error": f"ML pipeline error: {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 

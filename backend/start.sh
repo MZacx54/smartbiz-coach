@@ -31,7 +31,7 @@ echo "========================================="
 
 exec gunicorn smartbiz_backend.wsgi:application \
     --bind 0.0.0.0:$PORT \
-    --workers 1 \
+    --workers "${WEB_CONCURRENCY:-2}" \
     --threads 4 \
     --timeout 120 \
     --access-logfile - \
