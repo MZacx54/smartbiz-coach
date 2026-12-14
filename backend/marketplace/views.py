@@ -565,6 +565,10 @@ class BoostProductView(views.APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, pk):
+        from users.views import owner_lock_response
+        locked = owner_lock_response(request.user, "Staff/Apprentice Mode is active. Unlock Owner Mode to boost products.")
+        if locked:
+            return locked
         try:
             product = Product.objects.get(pk=pk, brand__user=request.user)
         except Product.DoesNotExist:
@@ -2023,13 +2027,18 @@ GUIDELINES:
                     ai_answer = f"No expenses logged for {period_label}."
 
             else:
+                top_product_text = (
+                    f"{top_by_revenue['name']} (₦{top_by_revenue['revenue']:,.2f} sold)"
+                    if top_by_revenue
+                    else "None"
+                )
                 ai_answer = (
                     f"📊 **Daily Operations Summary ({period_label}):**\n\n"
                     f"• **Revenue:** ₦{total_revenue:,.2f} ({sales_count} sales)\n"
                     f"• **Net Profit:** ₦{net_profit:,.2f} ({margin_pct}% gross margin)\n"
                     f"• **Cash in Till:** ₦{net_cash_in_till:,.2f} (Cash sales ₦{cash_sales:,.2f} minus expenses ₦{cash_expenses:,.2f})\n"
                     f"• **Bank Transfers:** ₦{transfer_sales:,.2f}\n"
-                    f"• **Top Product:** {top_by_revenue['name'] if top_by_revenue else 'None'} (₦{top_by_revenue['revenue']:,.2f} sold)\n"
+                    f"• **Top Product:** {top_product_text}\n"
                 )
 
         return Response({
