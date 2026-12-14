@@ -1754,12 +1754,27 @@ class DailyAIAskView(views.APIView):
         if not allowed:
             return Response({"error": "Insufficient BizCredits (requires 1 credit).", "credits": remaining}, status=status.HTTP_402_PAYMENT_REQUIRED)
 
-        # 1. Determine Date Range
-        scope = request.data.get('scope', 'today').lower()
+        # 1. Determine Date Range (auto-infer broader scope from natural-language question if needed)
+        scope = (request.data.get('scope') or 'today').lower()
         date_str = request.data.get('date')
         date_from = request.data.get('date_from')
         date_to = request.data.get('date_to')
         days = request.data.get('days')
+
+        q_lower = question.lower()
+        if scope == 'today' and not (date_from or date_to):
+            if 'yesterday' in q_lower:
+                scope = 'yesterday'
+            elif any(k in q_lower for k in ('last week', 'this week', 'past 7', '7 days', 'weekly')):
+                scope = 'week'
+            elif any(k in q_lower for k in ('last month', 'this month', '30 days', 'monthly')):
+                scope = 'month'
+            elif any(k in q_lower for k in (
+                'all time', 'all-time', 'ever', 'overall', 'entire', 'history',
+                'all records', 'all sales', 'all transactions', 'previous', 'since',
+                'compare', 'last year', 'this year', 'total business'
+            )):
+                scope = 'all'
 
         today = timezone.localdate()
         period_label = "Today"
@@ -1767,7 +1782,9 @@ class DailyAIAskView(views.APIView):
         sales_qs = DailySale.objects.filter(user=request.user, is_voided=False)
         expenses_qs = DailyExpense.objects.filter(user=request.user, is_voided=False)
 
-        if scope == 'yesterday':
+        if scope == 'all':
+            period_label = "All Business Records"
+        elif scope == 'yesterday':
             target_date = today - datetime.timedelta(days=1)
             sales_qs = sales_qs.filter(created_at__date=target_date)
             expenses_qs = expenses_qs.filter(created_at__date=target_date)
