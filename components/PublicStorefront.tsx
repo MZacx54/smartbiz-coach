@@ -538,7 +538,7 @@ const PublicStorefront: React.FC = () => {
         customerAddress: `${checkoutForm.address}, ${checkoutForm.state}`,
         orderNotes: checkoutForm.notes,
         subaccountCode: rawSubaccount,
-        metadata: { purpose: 'marketplace_order', delivery_state: checkoutForm.state },
+        metadata: { purpose: 'STOREFRONT_ORDER', delivery_state: checkoutForm.state },
         onSuccess: async (res) => {
           toast.dismiss();
           toast.loading("Verifying order with store server...", { id: 'storefront-verify' });
@@ -661,10 +661,17 @@ const PublicStorefront: React.FC = () => {
              <button
                type="button"
                onClick={() => {
-                 const storeSlug = slug || (brand as any)?.slug || '';
-                 const url = storeSlug ? `${window.location.origin}/u/${storeSlug}` : window.location.href;
+                 const derivedSlug = brand?.name
+                   ? brand.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+                   : '';
+                 const storeSlug = slug || (brand as any)?.slug || (brand as any)?.store_slug || derivedSlug;
+                 if (!storeSlug) {
+                   toast.error('Please set your business name in Settings to generate your store link.');
+                   return;
+                 }
+                 const url = `${window.location.origin}/u/${storeSlug}`;
                  navigator.clipboard?.writeText(url);
-                 toast.success('Store link copied! Share it on WhatsApp or Instagram.');
+                 toast.success(`Store link copied: ${url}`);
                }}
                className="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider cursor-pointer"
              >
