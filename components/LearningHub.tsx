@@ -19,7 +19,7 @@ export interface Lesson {
   id: string;
   title: string;
   subtitle: string;
-  category: 'PAYOUTS' | 'COMPLIANCE' | 'STOREFRONT' | 'BRANDING' | 'FUNDING' | 'OPS' | 'DATA_SCIENCE';
+  category: 'PAYOUTS' | 'COMPLIANCE' | 'STOREFRONT' | 'BRANDING' | 'FUNDING' | 'OPS' | 'DATA_SCIENCE' | '3MTT_FELLOW';
   description: string;
   duration: string;
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced';
@@ -45,6 +45,7 @@ const CATEGORIES = [
   { id: 'BRANDING', label: 'Brand & AI Studio', icon: '✨' },
   { id: 'FUNDING', label: 'Grants & Loans', icon: '💰' },
   { id: 'DATA_SCIENCE', label: 'AI Intelligence & Security', icon: '🧠' },
+  { id: '3MTT_FELLOW', label: '3MTT Fellow Track', icon: '🎓' },
 ];
 
 const LESSONS: Lesson[] = [
@@ -472,6 +473,149 @@ const LESSONS: Lesson[] = [
       correctIndex: 0,
       explanation: 'Fraudulent apps can generate convincing fake bank transfer screens. Attendants must always verify receipts on their own terminal, bank app push notice, or verified SMS before releasing goods.'
     }
+  },
+  {
+    id: '3mtt_mod1',
+    title: '3MTT Module 1 (Wks 1–2): MSME Digital Foundations',
+    subtitle: 'Audit local MSMEs & deploy offline-first POS workflows',
+    category: '3MTT_FELLOW',
+    description: 'Learn how to audit a local MSME\'s sales and cashflow bottlenecks, set up offline-first 5-second POS workflows, and lock profit margins with the 4-digit Apprentice Shift Lock.',
+    duration: '20 hrs (6h Theory / 14h Lab)',
+    difficulty: 'Beginner',
+    icon: '🎓',
+    color: 'from-emerald-600 to-green-700',
+    targetView: AppView.DAILY_CASHBOOK,
+    actionText: 'Open Day-Book POS Lab',
+    takeaways: [
+      'Conduct a 10-minute digital readiness audit for any Nigerian retail shop.',
+      'Configure offline-first Day-Book POS and 4-digit Apprentice Shift Lock.',
+      'Onboard local MSMEs onto SmartBiz Coach using your Fellow referral link.'
+    ],
+    content: [
+      'Module 1 equips 3MTT Fellows to diagnose the #1 pain point of Nigerian MSMEs: 15%–25% daily till leakage and unrecorded cash sales.',
+      'Practical Lab: Open Day-Book (Sales), record 5 sample transactions across Cash, Transfer, and Credit, and test the 4-digit Apprentice Shift Lock.'
+    ],
+    quickQuiz: {
+      question: 'What is the primary purpose of the 4-digit Apprentice Shift Lock in Day-Book?',
+      options: [
+        'To slow down checkout speed',
+        'To let attendants record sales while hiding cost prices, profit margins, and historical ledgers',
+        'To delete old sales automatically',
+        'To charge customers extra fees'
+      ],
+      correctIndex: 1,
+      explanation: 'The 4-digit Apprentice Shift Lock lets shop attendants ring up sales in 5 seconds while protecting sensitive profit margins and preventing record tampering.'
+    }
+  },
+  {
+    id: '3mtt_mod2',
+    title: '3MTT Module 2 (Wks 3–4): Brand Identity & AI Visuals',
+    subtitle: 'Build brand kits & 4K Snap-to-Studio 2.0 catalogs',
+    category: '3MTT_FELLOW',
+    description: 'Master AI-assisted brand kit creation and Snap-to-Studio 2.0 to transform raw smartphone product photos into 4K commercial catalog assets for MSME clients.',
+    duration: '20 hrs (6h Theory / 14h Lab)',
+    difficulty: 'Beginner',
+    icon: '📸',
+    color: 'from-violet-600 to-purple-700',
+    targetView: AppView.BRAND_BUILDER,
+    actionText: 'Open Brand & AI Studio',
+    takeaways: [
+      'Generate complete brand identities (logo, palette, tagline) in minutes.',
+      'Convert raw counter photos into 16 photorealistic 4K studio backdrops.',
+      'Package visual branding as a paid consulting deliverable for MSMEs.'
+    ],
+    content: [
+      'Module 2 teaches Fellows how to turn poorly lit market-stall product photos into high-converting commercial assets without expensive studio equipment.',
+      'Practical Lab: Generate a Brand Kit in AI Studio and produce 3 relit 4K product images in Snap-to-Studio 2.0.'
+    ]
+  },
+  {
+    id: '3mtt_mod3',
+    title: '3MTT Module 3 (Wks 5–6): Digital Storefronts & Commerce',
+    subtitle: 'Launch transactional stores & Market Square listings',
+    category: '3MTT_FELLOW',
+    description: 'Deploy live e-commerce storefronts (/u/:slug) for local retailers, optimize listings for Central Market Square, and configure Paystack checkout and WhatsApp order routing.',
+    duration: '20 hrs (6h Theory / 14h Lab)',
+    difficulty: 'Intermediate',
+    icon: '🛍️',
+    color: 'from-blue-600 to-indigo-700',
+    targetView: AppView.STOREFRONT,
+    actionText: 'Open Online Storefront',
+    takeaways: [
+      'Launch a zero-code transactional storefront for any MSME in under 15 minutes.',
+      'Publish products to Central Market Square across 36 Nigerian states.',
+      'Configure Paystack split-settlements and WhatsApp order notifications.'
+    ],
+    content: [
+      'Module 3 bridges local open-market shops into nationwide digital commerce.',
+      'Practical Lab: Preview your Online Storefront, add 3 products, and test the WhatsApp share & Paystack checkout flow.'
+    ]
+  },
+  {
+    id: '3mtt_mod4',
+    title: '3MTT Module 4 (Wks 7–8): AI Content & WhatsApp Funnels',
+    subtitle: 'Run high-converting campaigns & Gbege debt recovery',
+    category: '3MTT_FELLOW',
+    description: 'Use AI Content Studio, Broadcast HQ, and automated Gbege Book WhatsApp reminders to drive repeat sales and recover trapped client working capital.',
+    duration: '20 hrs (6h Theory / 14h Lab)',
+    difficulty: 'Intermediate',
+    icon: '✍️',
+    color: 'from-amber-500 to-orange-600',
+    targetView: AppView.MARKETING_AGENT,
+    actionText: 'Open AI Content Studio',
+    takeaways: [
+      'Generate WhatsApp Status copy, Instagram captions, and promo flyers.',
+      'Set up automated Gbege Book debt recovery reminders in English & Pidgin.',
+      'Manage customer leads from Lead Inbox to closed sales.'
+    ],
+    content: [
+      'Module 4 focuses on customer acquisition and cashflow recovery—two services Nigerian MSMEs gladly pay consultants to manage.',
+      'Practical Lab: Create a 7-day WhatsApp promotional campaign in Content Studio and configure a sample Gbege Book reminder.'
+    ]
+  },
+  {
+    id: '3mtt_mod5',
+    title: '3MTT Module 5 (Wks 9–10): Growth Analytics & Credit Strategy',
+    subtitle: 'Interpret SmartScore™ ML & build BOI-ready plans',
+    category: '3MTT_FELLOW',
+    description: 'Analyze 7-day revenue trends, interpret SmartScore™ (300–850) credit ratings, and generate Bank of Industry (BOI) compliant 5-year business plans for MSME clients.',
+    duration: '20 hrs (6h Theory / 14h Lab)',
+    difficulty: 'Advanced',
+    icon: '📊',
+    color: 'from-slate-800 to-slate-900',
+    targetView: AppView.DATA_SCIENCE_HUB,
+    actionText: 'Open SmartScore & ML Hub',
+    takeaways: [
+      'Read SmartScore™ (300–850) risk tiers and 14-day Cash Cliff forecasts.',
+      'Export cryptographic IFRS-9 audit dossiers for partner lenders.',
+      'Generate 5-year BOI-grade business plans for MSME funding applications.'
+    ],
+    content: [
+      'Module 5 turns Fellows into data-driven growth advisors who help informal traders qualify for single-digit loans without landed collateral.',
+      'Practical Lab: Inspect SmartScore™ metrics in Money Insights and generate a sample 5-year business plan.'
+    ]
+  },
+  {
+    id: '3mtt_mod6',
+    title: '3MTT Module 6 (Wks 11–12): Freelance Consulting Capstone',
+    subtitle: 'Publish your Service listing & earn from local MSMEs',
+    category: '3MTT_FELLOW',
+    description: 'Package your skills into fixed-rate consulting offers on SmartBiz Coach\'s Service & B2B Marketplace, complete 3 real MSME deliverables, and bill clients via 1-Tap Invoices.',
+    duration: '20 hrs (4h Theory / 16h Field)',
+    difficulty: 'Advanced',
+    icon: '💼',
+    color: 'from-teal-600 to-emerald-700',
+    targetView: AppView.PRODUCT_MANAGER,
+    actionText: 'Publish Service Listing',
+    takeaways: [
+      'Create a verified Service listing under Consulting & Strategy or Digital Marketing.',
+      'Complete 3 real MSME digital growth deliverables as your graduation capstone.',
+      'Send 1-Tap Invoices with Paystack links to build verifiable 6-month earnings.'
+    ],
+    content: [
+      'Module 6 transitions Fellows directly from training into paid freelance consulting on SmartBiz Coach.',
+      'Capstone Deliverable: Go to Inventory → New Ecosystem Listing → Service tab, publish your consulting offer to Central Market Square, and bill your first MSME client.'
+    ]
   }
 ];
 
